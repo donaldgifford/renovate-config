@@ -17,6 +17,8 @@ Copy the appropriate example to your repo as `renovate.json` and you're done.
 | [homebrew-project.json](homebrew-project.json) | Brewfile-based dotfiles or dev environment |
 | [terraform-tflint-project.json](terraform-tflint-project.json) | Terraform + TFLint plugins |
 | [typst-project.json](typst-project.json) | Typst document repo with version pins |
+| [sluice-governance-project.json](sluice-governance-project.json) | sluice mirror governance repo (approved-providers manifest) |
+| [sluice-consumer-project.json](sluice-consumer-project.json) | Terraform repo that installs providers through a sluice mirror |
 
 ## Customizing
 
