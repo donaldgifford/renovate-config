@@ -52,6 +52,17 @@ to `default.json` only — `.json5` is not used here). Organized in three layers
 - `tool-versions.json` — regex manager for asdf `.tool-versions` (only needed
   for pure-asdf repos; `:mise` covers `.tool-versions` when `mise.toml` also
   present)
+- `sluice-inflow.json` — sluice governance repos: recursive regex manager over
+  `approved-providers/*.hcl` provider blocks. `autoReplaceStringTemplate`
+  **appends** the new version (the list is an allowlist, not a pin), one PR per
+  version, `dont-release`. Mirrored from sluice's
+  `examples/governance/renovate/governance.json`.
+- `sluice-outflow.json` — sluice mirror consumers: a `customDatasource` over the
+  mirror's `index.json` plus `overrideDatasource` rules for `terraform-provider`
+  lookups. Takes the mirror URL as `{{arg0}}`. The first rule matches **all**
+  provider lookups because default-registry sources carry no `registryUrl`.
+  Mirrored from sluice's `examples/governance/renovate/consumer.json`, whose
+  `just renovate-fixtures` dry-runs both.
 
 **Cross-cutting (compose as needed):**
 
