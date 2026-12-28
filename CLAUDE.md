@@ -74,6 +74,8 @@ to `default.json` only — `.json5` is not used here). Organized in three layers
   group non-major), regex manager for `docker-bake.hcl`
 - `mise.json` — native `mise` manager. Auto-detects tools in `mise.toml`,
   `.mise.toml`, and `.tool-versions`. Annotations only needed for unknown tools.
+  Groups non-major bumps, except Go minors and 0.x minors, which each get their
+  own PR.
 - `renovate-config.json` — native `renovate-config` manager. Bumps pinned
   `extends` refs in downstream repos.
 - `devcontainer.json` — native `devcontainer` manager. Updates features and base
