@@ -359,13 +359,13 @@ ecosystem preset.
 
 ### Cross-cutting
 
-| Preset                 | Description                                                                                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ci.json`              | GitHub Actions: pin digests, group non-major, **automerges trusted publishers** (`actions/*`, `github/*`, `docker/*`). Forgejo actions supported via `forgejo.fartlab.dev` registry. |
-| `docker.json`          | Native `dockerfile` + `docker-compose` managers (pin digests, group non-major) plus regex manager for `docker-bake.hcl`                                                              |
-| `mise.json`            | Native `mise` manager — auto-detects known tools in `mise.toml`/`.mise.toml`/`.tool-versions`. `# renovate:` annotations only needed for unknown tools.                              |
-| `renovate-config.json` | Native `renovate-config` manager — bumps pinned `extends` refs in downstream repos                                                                                                   |
-| `devcontainer.json`    | Native `devcontainer` manager — updates features + base image in `.devcontainer/devcontainer.json`                                                                                   |
+| Preset                 | Description                                                                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ci.json`              | GitHub Actions: pin digests, group non-major, **automerges trusted publishers** (`actions/*`, `github/*`, `docker/*`). Forgejo actions supported via `forgejo.fartlab.dev` registry.                                           |
+| `docker.json`          | Native `dockerfile` + `docker-compose` managers (pin digests, group non-major) plus regex manager for `docker-bake.hcl`                                                                                                        |
+| `mise.json`            | Native `mise` manager — auto-detects known tools in `mise.toml`/`.mise.toml`/`.tool-versions`. `# renovate:` annotations only needed for unknown tools. Groups non-major bumps, except Go minors and 0.x minors (one PR each). |
+| `renovate-config.json` | Native `renovate-config` manager — bumps pinned `extends` refs in downstream repos                                                                                                                                             |
+| `devcontainer.json`    | Native `devcontainer` manager — updates features + base image in `.devcontainer/devcontainer.json`                                                                                                                             |
 
 ## Automerge policy
 

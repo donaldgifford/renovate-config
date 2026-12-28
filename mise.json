@@ -12,6 +12,20 @@
       "matchManagers": ["mise"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "mise tools (non-major)"
+    },
+    {
+      "description": "A Go minor is a new release line, so it gets its own PR",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["go"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": null
+    },
+    {
+      "description": "A 0.x minor can be breaking, so each gets its own PR",
+      "matchManagers": ["mise"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "matchUpdateTypes": ["minor"],
+      "groupName": null
     }
   ]
 }
