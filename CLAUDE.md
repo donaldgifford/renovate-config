@@ -52,6 +52,12 @@ to `default.json` only — `.json5` is not used here). Organized in three layers
 - `tool-versions.json` — regex manager for asdf `.tool-versions` (only needed
   for pure-asdf repos; `:mise` covers `.tool-versions` when `mise.toml` also
   present)
+- `blood.json` — regex managers for the Blood toolchain pin (`anomalyco/blood`
+  GitHub releases): `toolchain:` in `workspace.blood`/`package.blood` and the
+  `"github:anomalyco/blood"` entry in `mise.toml`. One `blood toolchain` group
+  for every pin and update type, labeled `minor`. It **disables the native mise
+  manager for that one dep** so the pin can't split into the
+  `mise tools (non-major)` group or pick up `dont-release`; keep that rule.
 - `sluice-inflow.json` — sluice governance repos: recursive regex manager over
   `approved-providers/*.hcl` provider blocks. `autoReplaceStringTemplate`
   **appends** the new version (the list is an allowlist, not a pin), one PR per
@@ -147,6 +153,8 @@ Tools managed via [mise](https://mise.jdx.dev/) (`mise.toml`):
 - Runtime deps (`go`, `node`, `bun`) are excluded from group rules via
   `matchDepNames: ["!go"]`-style negation so the runtime rule's `minor` label
   doesn't stack with the group's `patch`
+- `blood` is a toolchain-only preset: its single group rule labels every update
+  `minor`, the same label `go` gives toolchain bumps
 - **PR by default** — only set `automerge: true` for explicitly low-risk
   categories (lockfile maintenance, `@types/*`, trusted Actions publishers)
 - Don't add redundant `automerge: false` — base default already blocks it
