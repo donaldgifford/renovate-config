@@ -202,6 +202,29 @@ etc.) outside kustomize/helm/argocd. Manifests must live under `k8s/`,
 }
 ```
 
+### Blood projects
+
+Tracks the [Blood](https://github.com/anomalyco/blood) toolchain pin: the
+`toolchain:` field in every `workspace.blood` and `package.blood`, plus the
+`"github:anomalyco/blood"` entry in `mise.toml`. All of them move together in
+one `blood toolchain` PR labeled `minor`. No annotations are needed.
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>donaldgifford/renovate-config",
+    "github>donaldgifford/renovate-config:blood",
+    "github>donaldgifford/renovate-config:mise",
+    "github>donaldgifford/renovate-config:ci"
+  ]
+}
+```
+
+The preset takes the `mise.toml` Blood pin away from the native mise manager so
+it cannot drift into the `mise tools (non-major)` group. The other tools in
+`mise.toml` still need `:mise`.
+
 ### Nix flake repos
 
 ```json
@@ -336,26 +359,27 @@ ecosystem preset.
 
 ### Ecosystem
 
-| Preset                | Description                                                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `go.json`             | `gomodTidy`, `gomodUpdateImportPaths`, groups non-major, toolchain bumps labeled `minor`                                                                |
-| `rust.json`           | `cargo` + `rust-toolchain` managers, `update-lockfile` range strategy, groups non-major, **automerges lockfile maintenance**                            |
-| `node.json`           | `npm` + `bun` managers, `update-lockfile`, `yarnDedupeHighest`, groups non-major, **automerges `@types/*`**                                             |
-| `python.json`         | `pip_requirements`, `pip_setup`, `pipenv`, `poetry`, `pep621` (uv/hatch/PDM), `pip-compile`, `pyenv`. Groups non-major.                                 |
-| `terraform.json`      | Terraform modules only. Pin provider digests, groups providers/modules separately, **automerges lockfile maintenance**                                  |
-| `terragrunt.json`     | Terragrunt manager only. Groups non-major module bumps. No `dont-release` (Boilerplate/Atlantis deployments still get tagged)                           |
-| `helm.json`           | Scoped to `charts/`, per-chart branch prefixes and commit messages, appVersion tracking via Docker tags                                                 |
-| `kustomize.json`      | Groups non-major image bumps, `dont-release` labels                                                                                                     |
-| `kubernetes.json`     | Raw K8s manifest images under `k8s/`, `manifests/`, `deploy/`, `deployments/`. Groups non-major, `dont-release` labels                                  |
-| `nix.json`            | Groups non-major flake inputs                                                                                                                           |
-| `argocd.json`         | ArgoCD Application/ApplicationSet manifests, groups non-major, `dont-release` labels                                                                    |
-| `tflint.json`         | TFLint plugin updates, groups non-major (compose with `terraform`)                                                                                      |
-| `homebrew.json`       | `Brewfile` formulae updates, groups non-major, `dont-release` labels                                                                                    |
-| `typst.json`          | Regex manager for typst version pins in `.typ` files, requires `// renovate:` annotations                                                               |
-| `hugo.json`           | Enables `git-submodules` for Hugo theme tracking, groups non-major, `dont-release` labels                                                               |
-| `tool-versions.json`  | Regex manager for asdf `.tool-versions` files (for pure-asdf repos; `:mise` covers `.tool-versions` when `mise.toml` also present)                      |
-| `sluice-inflow.json`  | sluice governance repos: regex manager over `approved-providers/*.hcl`, appends each new upstream provider version (one PR per version), `dont-release` |
-| `sluice-outflow.json` | sluice mirror consumers: redirects `terraform-provider` lookups to the mirror's `index.json`. Argument: mirror base URL. Compose with `terraform`       |
+| Preset                | Description                                                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `go.json`             | `gomodTidy`, `gomodUpdateImportPaths`, groups non-major, toolchain bumps labeled `minor`                                                                  |
+| `rust.json`           | `cargo` + `rust-toolchain` managers, `update-lockfile` range strategy, groups non-major, **automerges lockfile maintenance**                              |
+| `node.json`           | `npm` + `bun` managers, `update-lockfile`, `yarnDedupeHighest`, groups non-major, **automerges `@types/*`**                                               |
+| `python.json`         | `pip_requirements`, `pip_setup`, `pipenv`, `poetry`, `pep621` (uv/hatch/PDM), `pip-compile`, `pyenv`. Groups non-major.                                   |
+| `terraform.json`      | Terraform modules only. Pin provider digests, groups providers/modules separately, **automerges lockfile maintenance**                                    |
+| `terragrunt.json`     | Terragrunt manager only. Groups non-major module bumps. No `dont-release` (Boilerplate/Atlantis deployments still get tagged)                             |
+| `helm.json`           | Scoped to `charts/`, per-chart branch prefixes and commit messages, appVersion tracking via Docker tags                                                   |
+| `kustomize.json`      | Groups non-major image bumps, `dont-release` labels                                                                                                       |
+| `kubernetes.json`     | Raw K8s manifest images under `k8s/`, `manifests/`, `deploy/`, `deployments/`. Groups non-major, `dont-release` labels                                    |
+| `nix.json`            | Groups non-major flake inputs                                                                                                                             |
+| `argocd.json`         | ArgoCD Application/ApplicationSet manifests, groups non-major, `dont-release` labels                                                                      |
+| `tflint.json`         | TFLint plugin updates, groups non-major (compose with `terraform`)                                                                                        |
+| `homebrew.json`       | `Brewfile` formulae updates, groups non-major, `dont-release` labels                                                                                      |
+| `typst.json`          | Regex manager for typst version pins in `.typ` files, requires `// renovate:` annotations                                                                 |
+| `hugo.json`           | Enables `git-submodules` for Hugo theme tracking, groups non-major, `dont-release` labels                                                                 |
+| `tool-versions.json`  | Regex manager for asdf `.tool-versions` files (for pure-asdf repos; `:mise` covers `.tool-versions` when `mise.toml` also present)                        |
+| `blood.json`          | Regex manager for the Blood toolchain pin in `workspace.blood`, `package.blood`, and `mise.toml`. One `blood toolchain` PR for every pin, labeled `minor` |
+| `sluice-inflow.json`  | sluice governance repos: regex manager over `approved-providers/*.hcl`, appends each new upstream provider version (one PR per version), `dont-release`   |
+| `sluice-outflow.json` | sluice mirror consumers: redirects `terraform-provider` lookups to the mirror's `index.json`. Argument: mirror base URL. Compose with `terraform`         |
 
 ### Cross-cutting
 

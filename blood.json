@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Blood toolchain pin in workspace.blood and package.blood",
+      "managerFilePatterns": ["/(^|/)(workspace|package)\\.blood$/"],
+      "matchStrings": [
+        "toolchain:\\s*\"(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)\""
+      ],
+      "depNameTemplate": "anomalyco/blood",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Blood toolchain pin in mise.toml, kept in the same manager as the .blood pins",
+      "managerFilePatterns": ["/(^|/)\\.?mise\\.toml$/"],
+      "matchStrings": [
+        "\"github:anomalyco/blood\"\\s*=\\s*\"(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)\""
+      ],
+      "depNameTemplate": "anomalyco/blood",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The regex manager above owns the mise.toml pin, so the mise manager must not open a second, separately grouped PR for it",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["anomalyco/blood"],
+      "enabled": false
+    },
+    {
+      "description": "One PR for every Blood pin. Blood is pre-alpha and breaks between releases, so every bump is release-relevant",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["anomalyco/blood"],
+      "groupName": "blood toolchain",
+      "addLabels": ["minor"]
+    }
+  ]
+}
